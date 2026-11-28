@@ -5,15 +5,14 @@ name: Workflows
 # call these files at @main: one that does not parse stops their runs before
 # they start, with no job and no log, and nothing here would have said so.
 
+# It runs on every pull request, whatever it changes: its last job is the check
+# the ruleset of `main` requires, and a check that did not run blocks.
+
 on:
   pull_request:
     branches: [main]
-    paths:
-      - .github/workflows/**
   push:
     branches: [main]
-    paths:
-      - .github/workflows/**
 
 permissions:
   contents: read
@@ -67,3 +66,26 @@ jobs:
                   print(f"ok  {path}")
           sys.exit(1 if bad else 0)
           PY
+
+  # -- The one check the protection of main asks for ------------------------
+
+  required:
+    # The ruleset of `main` requires a check of this name, and only this one:
+    # it is green when every job above is (a job that did not have to run
+    # counts), so that adding a job here never means editing the ruleset.
+    name: Required checks passed
+    if: always()
+    needs: [parse]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+          failed=$(echo "$RESULTS" | jq -r '[to_entries[] | select(.value.result != "success" and .value.result != "skipped") | .key] | join(", ")')
+          if [ -n "$failed" ]; then
+            echo "::error::Not passed: $failed"
+            exit 1
+          fi
