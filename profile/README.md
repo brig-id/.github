@@ -1,30 +1,48 @@
 # brig·id
 
-**brig·id** is a self-hosted identity provider built around passkeys (WebAuthn), OIDC, and
-hybrid post-quantum cryptography.
+**One private self. Many identities.**
+
+brig·id is a sign-in server you can run yourself. A person has one private account, opened
+with a passkey and shown to no one, and as many identities as they want. A website receives
+one identity and a different identifier from every other website: two sites cannot tell
+they are talking to the same person.
+
+- **For people**: nothing to remember, and a say on what each site learns.
+- **For websites**: standard OpenID Connect (Authorization Code with PKCE). A site can
+  describe itself and sign people in from any server, with no registration.
+- **For whoever runs it**: free software, three editions of the same server.
+
+More at [brig.id](https://brig.id).
+
+## The server, in three sizes
+
+| Edition | For | Repository |
+| --- | --- | --- |
+| **seedling** | Yourself, a family: one executable on one machine | [`server-seedling`](https://github.com/brig-id/server-seedling) |
+| **grove** | A community or an association: the same server, in a container | [`server-grove`](https://github.com/brig-id/server-grove) |
+| **forest** | A company: several nodes on PostgreSQL | [`server-forest`](https://github.com/brig-id/server-forest) |
+
+The three run the same code and offer the same thing to people and to websites. They differ
+in how they are run.
+
+## What they are made of
 
 | Repository | Role |
 | --- | --- |
-| [`.github`](https://github.com/brig-id/.github) | Shared GitHub defaults, community files, and org profile |
-| [`roots`](https://github.com/brig-id/roots) | Orchestration — canonical `AGENTS.md`, devcontainer, VS Code workspace |
-| [`cli`](https://github.com/brig-id/cli) | `brigid` dev orchestrator CLI |
-| [`crypto`](https://github.com/brig-id/crypto) | Cryptographic primitives |
-| [`core`](https://github.com/brig-id/core) | Business logic crates |
-| [`server-leaf`](https://github.com/brig-id/server-leaf) | Single-server deployment binary |
-| [`server-grove`](https://github.com/brig-id/server-grove) | Multi-server orchestration (future) |
-| [`server-forest`](https://github.com/brig-id/server-forest) | Global federation layer (future) |
-| [`spec`](https://github.com/brig-id/spec) | Technical specs for audit |
-| [`app`](https://github.com/brig-id/app) | Qwik UI |
-| [`site`](https://github.com/brig-id/site) | Public marketing/landing site |
+| [`spec`](https://github.com/brig-id/spec) | The specification, written for auditors: the model, the protocol, the security model |
+| [`crypto`](https://github.com/brig-id/crypto) | Cryptographic primitives, classical and post-quantum |
+| [`core`](https://github.com/brig-id/core) | The server every edition runs: store, identities, passkeys, OpenID Connect, API |
+| [`app`](https://github.com/brig-id/app) | The web interface: sign-in, account, administration |
+| [`demo`](https://github.com/brig-id/demo) | A small site that signs in with brig·id: the example to copy, online at [demo.brig.id](https://demo.brig.id) |
+| [`lab`](https://github.com/brig-id/lab) | Experiment pages, measured on real devices |
+| [`site`](https://github.com/brig-id/site) | The website, [brig.id](https://brig.id) |
+| [`cli`](https://github.com/brig-id/cli) | `brigid`, the command line of the project's developers |
+| [`roots`](https://github.com/brig-id/roots) | The workspace: devcontainer and shared conventions |
+| [`.github`](https://github.com/brig-id/.github) | Shared workflows, community files and this page |
 
-## Direction
+## Taking part
 
-- passwordless authentication with WebAuthn / passkeys
-- OIDC issuance with pairwise, non-correlable subject identifiers
-- hybrid post-quantum cryptography alongside classical primitives
-- privacy-respecting, decentralized-compatible identity (DID:web)
-- self-hostable: single-server today (`server-leaf`), multi-server and federated
-  deployments planned (`server-grove`, `server-forest`)
-
-Roadmap and in-progress work are tracked on
-[GitHub Project 1](https://github.com/orgs/brig-id/projects/1), not in this file.
+- Reporting a vulnerability: [security policy](https://github.com/brig-id/.github/blob/main/SECURITY.md).
+- Contributing: [`CONTRIBUTING.md`](https://github.com/brig-id/.github/blob/main/CONTRIBUTING.md).
+- The servers, the core and the interface are under the AGPL-3.0-or-later; the cryptography
+  library under the LGPL-3.0-or-later.
