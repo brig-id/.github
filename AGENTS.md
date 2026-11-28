@@ -79,22 +79,17 @@ Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
 
 ### Scopes
 
-Scopes are **per-repository** and defined in `.vscode/settings.json` and the caller
-workflow in `.github/workflows/conventional-commits.yml`.
+Scopes are **per repository**. Each repository lists its own: in `scopes.json` at its root
+or, where there is none, in its `.vscode/settings.json` (`conventionalCommits.scopes`), which
+is what the commit check reads; its `AGENTS.md` says what each scope covers. Read them
+there, not here.
 
-**Agents must use only the scopes listed in the calling repo's workflow.**
-Do not invent a new scope unless a new module or top-level concern is introduced —
-in that case, update the workflow file and `.vscode/settings.json` first.
+**Use only the scopes of the repository the commit goes to.** Do not invent a scope unless
+a new module or top-level concern is introduced; in that case update that repository's list
+first.
 
-| Repository | Allowed scopes |
-| --- | --- |
-| `.github` | `governance` `community` `templates` `workflows` `conventional-commits` `security` `support` |
-| `core` | `store` `did` `identity` `webauthn` `oidc` `api` `ui` `workspace` `ci` `deps` |
-| `server-leaf` | `leaf` `config` `docker` `ci` `deps` |
-| `web` | `login` `register` `passkeys` `components` `webauthn` `ci` `deps` |
-| `crypto` | `aes` `hkdf` `kem` `dsa` `hybrid` `ci` `deps` |
-| `spec` | `protocol` `operations` `audit` `ci` |
-| `.dev` | `phases` `memory` `workspace` `devcontainer` `ai` `ci` |
+This repository's scopes: `governance` `community` `templates` `workflows`
+`conventional-commits` `security` `support` `ai` `ci` `deps` `docs`.
 
 ### PR check
 
@@ -110,5 +105,8 @@ will prompt for type, scope, and emoji automatically.
 
 ## Related repositories
 
-- `.dev` — central development workspace for the organization
-- `crypto`, `core`, `server-leaf`, `spec` — active product repositories
+- `roots` — the workspace of the organisation: devcontainer, canonical conventions
+- `spec`, `crypto`, `core`, `app` — what a server is made of
+- `server-seedling`, `server-grove`, `server-forest` — the three editions of the server
+- `demo`, `lab`, `site`, `cli` — the demonstration site, the experiment pages, the website,
+  the developers' command line
